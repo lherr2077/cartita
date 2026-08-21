@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Para mi Raych 💗</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Karla:wght@300;400;500&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche:#171033;
+    --noche-2:#241748;
+    --ciruela:#3a2263;
+    --papel:#f7ece0;
+    --papel-sombra:#e6d5c3;
+    --tinta:#3d2b45;
+    --rosa:#e8749b;
+    --rosa-suave:#f4a6bf;
+    --dorado:#f2b544;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  html{scroll-behavior:smooth}
+
+  body{
+    min-height:100vh;
+    background:
+      radial-gradient(90rem 60rem at 78% -10%, rgba(242,181,68,.16), transparent 60%),
+      radial-gradient(70rem 50rem at 10% 110%, rgba(232,116,155,.18), transparent 60%),
+      linear-gradient(170deg, var(--noche) 0%, var(--noche-2) 45%, var(--ciruela) 100%);
+    background-attachment:fixed;
+    color:var(--papel);
+    font-family:"Karla",system-ui,sans-serif;
+    overflow-x:hidden;
+  }
+
+  .cielo{position:fixed;inset:0;pointer-events:none;z-index:0}
+  .estrella{
+    position:absolute;border-radius:50%;background:#fff;
+    animation:brillo 4s ease-in-out infinite;
+  }
+  @keyframes brillo{0%,100%{opacity:.15;transform:scale(.85)}50%{opacity:.9;transform:scale(1)}}
+
+  .luna{
+    position:fixed;top:6vh;right:8vw;width:98px;height:98px;border-radius:50%;
+    background:radial-gradient(circle at 34% 32%, #fff6e2 0%, #f7dfae 52%, #e9c37e 100%);
+    box-shadow:0 0 70px 18px rgba(247,223,174,.22);
+    z-index:0;pointer-events:none;
+  }
+  @media (max-width:640px){.luna{width:62px;height:62px;top:4vh;right:7vw}}
+
+  .corazon-flota{
+    position:fixed;bottom:-40px;font-size:18px;opacity:0;z-index:1;
+    pointer-events:none;user-select:none;
+    animation:subir linear forwards;
+  }
+  @keyframes subir{
+    0%{opacity:0;transform:translateY(0) rotate(0deg)}
+    12%{opacity:.75}
+    100%{opacity:0;transform:translateY(-108vh) rotate(22deg)}
+  }
+
+  .escena{
+    position:relative;z-index:2;
+    min-height:100svh;
+    display:grid;place-items:center;
+    padding:24px;
+    text-align:center;
+  }
+  .escena.se-va{animation:salir .9s ease forwards}
+  @keyframes salir{to{opacity:0;transform:translateY(-40px) scale(.94);visibility:hidden}}
+
+  .antes{
+    font-family:"Caveat",cursive;font-size:clamp(1.4rem,4.5vw,2rem);
+    color:var(--rosa-suave);margin-bottom:26px;letter-spacing:.4px;
+  }
+
+  .sobre{
+    position:relative;width:min(340px,86vw);aspect-ratio:3/2;
+    filter:drop-shadow(0 26px 40px rgba(0,0,0,.45));
+  }
+  .sobre-cuerpo{
+    position:absolute;inset:0;border-radius:10px;
+    background:linear-gradient(160deg,#f7ece0,#e8d6c2);
+  }
+  .sobre-solapa{
+    position:absolute;left:0;right:0;top:0;height:62%;
+    background:linear-gradient(180deg,#efe0d0,#dcc6ae);
+    clip-path:polygon(0 0,100% 0,50% 100%);
+    border-radius:10px 10px 0 0;
+    transform-origin:top center;
+    transition:transform .8s cubic-bezier(.6,-.2,.3,1.3);
+  }
+  .sobre.abierto .sobre-solapa{transform:rotateX(180deg)}
+  .sobre-borde-izq,.sobre-borde-der{
+    position:absolute;top:0;bottom:0;width:50%;
+    background:linear-gradient(180deg,#f2e3d4,#e2cdb6);
+  }
+  .sobre-borde-izq{left:0;clip-path:polygon(0 0,100% 50%,0 100%)}
+  .sobre-borde-der{right:0;clip-path:polygon(100% 0,0 50%,100% 100%)}
+
+  .sello{
+    position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);
+    width:96px;height:96px;border-radius:50%;border:0;cursor:pointer;
+    background:radial-gradient(circle at 34% 30%, #f28fae, var(--rosa) 58%, #bd4f74 100%);
+    color:#fff2f6;display:grid;place-items:center;gap:2px;
+    font-family:"Fraunces",serif;font-size:.72rem;line-height:1.1;letter-spacing:.14em;
+    text-transform:uppercase;
+    box-shadow:0 10px 24px rgba(0,0,0,.35), inset 0 -4px 10px rgba(0,0,0,.18);
+    animation:latido 2.4s ease-in-out infinite;
+    z-index:3;
+  }
+  .sello span{display:block;font-size:1.5rem;line-height:1}
+  .sello:hover{filter:brightness(1.07)}
+  .sello:focus-visible{outline:3px solid var(--dorado);outline-offset:5px}
+  @keyframes latido{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+  .sobre.abierto .sello{opacity:0;transform:translate(-50%,-50%) scale(.6);transition:.4s;pointer-events:none}
+
+  .carta-zona{
+    position:relative;z-index:2;
+    display:none;
+    padding:9vh 20px 14vh;
+  }
+  .carta-zona.visible{display:block;animation:entrar 1s ease both}
+  @keyframes entrar{from{opacity:0;transform:translateY(60px)}to{opacity:1;transform:none}}
+
+  .papel{
+    max-width:660px;margin:0 auto;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 216px, rgba(0,0,0,.05) 216px 217px),
+      linear-gradient(180deg,var(--papel),#f2e2d2);
+    color:var(--tinta);
+    border-radius:4px;
+    padding:clamp(30px,6vw,60px) clamp(24px,6vw,56px) clamp(40px,7vw,66px);
+    box-shadow:0 30px 70px rgba(0,0,0,.45), 0 2px 0 var(--papel-sombra);
+  }
+
+  .encabezado{text-align:center;margin-bottom:38px}
+  .encabezado h1{
+    font-family:"Fraunces",serif;font-weight:500;font-style:italic;
+    font-size:clamp(2rem,7vw,3.1rem);line-height:1.05;color:#7d3f5c;
+  }
+  .encabezado .raya{
+    width:64px;height:2px;background:var(--rosa);margin:22px auto 0;border-radius:2px;
+  }
+
+  .p{
+    font-size:clamp(1.02rem,2.6vw,1.13rem);
+    line-height:1.85;margin-bottom:26px;font-weight:400;
+    opacity:0;transform:translateY(22px);
+    transition:opacity .9s ease, transform .9s ease;
+  }
+  .p.mostrar{opacity:1;transform:none}
+  .p.destacada{
+    font-family:"Fraunces",serif;font-style:italic;font-size:clamp(1.15rem,3.4vw,1.42rem);
+    color:#7d3f5c;line-height:1.6;text-align:center;
+    padding:26px 0;margin:34px 0;
+    border-top:1px solid rgba(125,63,92,.22);
+    border-bottom:1px solid rgba(125,63,92,.22);
+  }
+  .p.corta{
+    font-family:"Caveat",cursive;font-size:clamp(1.5rem,4.6vw,1.95rem);
+    line-height:1.45;color:#8a4a68;text-align:center;margin-bottom:16px;
+  }
+
+  .firma{
+    margin-top:44px;text-align:right;
+    font-family:"Caveat",cursive;font-size:clamp(1.5rem,4vw,1.9rem);color:#7d3f5c;
+    opacity:0;transform:translateY(22px);transition:opacity .9s ease, transform .9s ease;
+  }
+  .firma.mostrar{opacity:1;transform:none}
+
+  .final{
+    text-align:center;margin:52px auto 0;
+    opacity:0;transform:translateY(22px);transition:opacity .9s ease, transform .9s ease;
+  }
+  .final.mostrar{opacity:1;transform:none}
+  .abrazos{
+    border:0;cursor:pointer;border-radius:999px;
+    padding:16px 30px;max-width:100%;
+    background:linear-gradient(135deg,var(--rosa),#c9558a);
+    color:#fff;font-family:"Karla",sans-serif;font-weight:500;
+    font-size:1rem;line-height:1.4;letter-spacing:.02em;
+    box-shadow:0 14px 30px rgba(232,116,155,.35);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .abrazos:hover{transform:translateY(-3px);box-shadow:0 18px 38px rgba(232,116,155,.45)}
+  .abrazos:focus-visible{outline:3px solid var(--dorado);outline-offset:4px}
+  .contador{
+    margin-top:14px;font-size:.9rem;color:var(--rosa-suave);min-height:22px;
+  }
+
+  .explota{
+    position:fixed;z-index:9;pointer-events:none;font-size:22px;
+    animation:explotar 1.5s ease-out forwards;
+  }
+  @keyframes explotar{
+    0%{opacity:1;transform:translate(0,0) scale(.4)}
+    100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(1.25)}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none!important;transition:none!important}
+    .p,.firma,.final{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<div class="cielo" id="cielo"></div>
+<div class="luna" aria-hidden="true"></div>
+
+<main class="escena" id="escena">
+  <div>
+    <p class="antes">Tenés una carta esperándote…</p>
+    <div class="sobre" id="sobre">
+      <div class="sobre-cuerpo"></div>
+      <div class="sobre-borde-izq"></div>
+      <div class="sobre-borde-der"></div>
+      <div class="sobre-solapa"></div>
+      <button class="sello" id="sello" aria-label="Abrir la carta">
+        <span>❤</span>
+        Ábrela
+      </button>
+    </div>
+  </div>
+</main>
+
+<section class="carta-zona" id="cartaZona" aria-live="polite">
+  <article class="papel">
+    <header class="encabezado">
+      <h1>Mi Raych</h1>
+      <div class="raya"></div>
+    </header>
+
+    <p class="p">he estado pensando mucho en ti y meditando un poquito todo y quería decirte que yo de verdad creo que eres la mujer más increíble y linda del universo y estoy muy muy orgulloso de ti, yo sé que la vida no es fácil y siempre sigues avanzando y haciendo las cositas que quieres y te admiro mucho por eso, estoy muy consciente de que es una bendición muy grande poder tenerte conmigo, yo agradezco un montón porque existes siempre bb,</p>
+
+    <p class="p">no tengo intenciones de desperdiciar mi oportunidad de estar juntos y se que ahorita no es un buen momento, pero tambien se que puedo mejorar y estoy 100% dispuesto a hacerlo solo porque se que tu no te mereces menos, cuando te vea te voy a abrazar mucho y darte besitos y masajes, me tomaré estos últimos meses del año para trabajar en las cosas que yo sé que no son tan positivas de mi para que tengas la mejor versión posible de tu hombre,</p>
+
+    <p class="p destacada">pero sobre todo necesito que sepas que te amo solo a ti para siempre, eres lo mejor que me ha pasado en la vida y quiero poder verte, chinearte y cuidarte hasta viejitos y hacer una vida juntitos, gracias por ser mi familia y ser la mejor novia del mundo, ya quiero hacerte upgrade a esposa ❤️❤️❤️❤️</p>
+
+    <p class="p">Amo mucho que me cuentes tu vida y andar como llaverito con tu, eres un solcito y agradezco mucho que aparecieras y cambiaras mi vida! Eres un solcito y aun despues de los años me sigo enamorando más de ti todos los días y me quedo perdido viendo lo linda que eres!</p>
+
+    <p class="p">Se que te espera un futuro increíble, lleno de cosas buenas y yo solo espero poder estar ahí para verte y celebrar juntitos comiendo pizzita!</p>
+
+    <p class="p">Gracias por aguantarme en mis peores momentos, no deberías y eso hace que valga todavía más, te amo con todo mi corazón 💗</p>
+
+    <p class="p corta">Espero mucho que te pongas bien de la espaldita pronto y te sientas muy muy feliz ❤️</p>
+    <p class="p corta">Buenas noches y que descanses un montón 💗</p>
+    <p class="p corta">Te extraño y quiero verte yap ❣️</p>
+
+    <p class="firma" id="firma">Con todo mi amor,<br>tu hombre 💗</p>
+
+    <div class="final" id="final">
+      <button class="abrazos" id="abrazos">Te mando un millón de súper abracitos virtuales 💕</button>
+      <p class="contador" id="contador"></p>
+    </div>
+  </article>
+</section>
+
+<script>
+  (function(){
+    const cielo = document.getElementById('cielo');
+    const total = window.innerWidth < 640 ? 45 : 90;
+    for(let i=0;i<total;i++){
+      const e = document.createElement('span');
+      e.className = 'estrella';
+      const t = Math.random()*2.2 + .8;
+      e.style.width = t+'px';
+      e.style.height = t+'px';
+      e.style.left = Math.random()*100+'vw';
+      e.style.top = Math.random()*100+'vh';
+      e.style.animationDelay = (Math.random()*4)+'s';
+      cielo.appendChild(e);
+    }
+  })();
+
+  const emojis = ['💗','💕','❤️','💖','🌸','✨'];
+  function soltarCorazon(){
+    const c = document.createElement('span');
+    c.className = 'corazon-flota';
+    c.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    c.style.left = Math.random()*96+'vw';
+    c.style.fontSize = (14+Math.random()*16)+'px';
+    c.style.animationDuration = (11+Math.random()*9)+'s';
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(), 21000);
+  }
+  setInterval(soltarCorazon, 1400);
+  for(let i=0;i<6;i++) setTimeout(soltarCorazon, i*500);
+
+  const sobre = document.getElementById('sobre');
+  const sello = document.getElementById('sello');
+  const escena = document.getElementById('escena');
+  const cartaZona = document.getElementById('cartaZona');
+
+  sello.addEventListener('click', () => {
+    sobre.classList.add('abierto');
+    for(let i=0;i<14;i++) setTimeout(soltarCorazon, i*90);
+    setTimeout(()=>{
+      escena.classList.add('se-va');
+      cartaZona.classList.add('visible');
+      setTimeout(()=>{
+        cartaZona.scrollIntoView({behavior:'smooth'});
+        revelar();
+      }, 120);
+    }, 900);
+  });
+
+  function revelar(){
+    const items = document.querySelectorAll('.p, .firma, .final');
+    if(!('IntersectionObserver' in window)){
+      items.forEach(el=>el.classList.add('mostrar'));
+      return;
+    }
+    const obs = new IntersectionObserver((entradas)=>{
+      entradas.forEach((en, i)=>{
+        if(en.isIntersecting){
+          setTimeout(()=>en.target.classList.add('mostrar'), i*160);
+          obs.unobserve(en.target);
+        }
+      });
+    }, {threshold:.15, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(el=>obs.observe(el));
+  }
+
+  const btn = document.getElementById('abrazos');
+  const contador = document.getElementById('contador');
+  let abrazos = 0;
+  const frases = [
+    'Recibidos 🥰',
+    'Van otros más 💞',
+    'No se acaban nunca 💗',
+    'Un millón y sigo contando ✨',
+    'Todos son para vos 💕'
+  ];
+
+  btn.addEventListener('click', ()=>{
+    abrazos++;
+    contador.textContent = frases[Math.min(abrazos-1, frases.length-1)];
+    const r = btn.getBoundingClientRect();
+    const x = r.left + r.width/2;
+    const y = r.top + r.height/2;
+    for(let i=0;i<18;i++){
+      const c = document.createElement('span');
+      c.className = 'explota';
+      c.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+      c.style.left = x+'px';
+      c.style.top = y+'px';
+      c.style.setProperty('--dx', (Math.random()*400-200)+'px');
+      c.style.setProperty('--dy', (-Math.random()*320-60)+'px');
+      document.body.appendChild(c);
+      setTimeout(()=>c.remove(), 1600);
+    }
+  });
+</script>
+</body>
+</html>
